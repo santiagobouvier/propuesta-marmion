@@ -202,6 +202,18 @@ ul.ck li.x:before{border:0;content:"–";color:var(--mu);transform:none;top:0;le
 /* next */
 .next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
 .nx{border-top:2px solid var(--c);padding-top:14px}
+.crono{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:0}
+.crono li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:18px 0 18px 22px;border-left:2px solid var(--c);position:relative}
+.crono li:before{content:"";position:absolute;left:-8px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--c)}
+.crono .cw{color:var(--c);font-weight:600;font-size:14px;padding-top:2px}
+.crono h4{margin:0 0 6px;font-size:18px}
+.crono p{margin:0;font-size:15px;color:#c3cfd2}
+.crono .rec{margin-top:8px;color:var(--g);font-size:14px}
+.mods3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.mods3 div{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:14px 16px}
+.mods3 span{display:block;color:var(--mu);font-size:13px;margin-bottom:4px}
+.mods3 b{font-weight:600;font-size:15px}
+@media(max-width:700px){.crono li{grid-template-columns:minmax(0,1fr);gap:4px}.mods3{grid-template-columns:minmax(0,1fr)}}
 .nx .h{font-size:13px;color:var(--c);font-weight:600}
 .nx h4{margin:6px 0;font-size:18px}
 .nx p{font-size:15px;color:#c3cfd2}
@@ -236,7 +248,7 @@ footer .logo{flex:0 1 auto;min-width:0}
     <p>Tres módulos que se conectan con lo que ya usan (mail, Mega 6, la página del Ministerio y sus planillas) y dejan el trabajo pesado listo antes de que lleguen a la oficina. Nada se envía sin que una persona lo apruebe.</p>
     <div class="kpis">
       <div><strong>3</strong>módulos, de a uno</div>
-      <div><strong>2 semanas</strong>de prueba sin cargo</div>
+      <div><strong>1 mes</strong>de ajustes incluido</div>
       <div><strong>100%</strong>de ustedes</div>
     </div>
   </div>
@@ -438,11 +450,11 @@ footer .logo{flex:0 1 auto;min-width:0}
     <div><h4>Módulo por módulo</h4><p>Cada módulo se paga al comenzarlo, al precio de arriba. Así la inversión acompaña el avance: se paga solo lo que se empieza.</p></div>
     <div><h4>Hasta 12 cuotas sin interés en pesos, con Mercado Pago</h4><p>El precio en cuotas lleva un 10% más por la comisión de Mercado Pago. Por ejemplo, los tres módulos juntos: USD 2.450, unos $&nbsp;100.450, o 12 cuotas de unos $&nbsp;8.370.</p><p class="sm mu" style="margin-top:6px">Pesos calculados con un dólar a $&nbsp;41; se fija el tipo de cambio del día del pago.</p></div>
   </div>
-  <p class="sm mu" style="margin-top:12px">Los costos de funcionamiento (inteligencia artificial, base de datos y servidor en la nube) se contratan a nombre de Marmión y se pagan directo a cada proveedor. Son aproximados y se confirman durante la prueba.</p>
+  <p class="sm mu" style="margin-top:12px">Los costos de funcionamiento (inteligencia artificial, base de datos y servidor en la nube) se contratan a nombre de Marmión y se pagan directo a cada proveedor. Son aproximados y se confirman en el primer mes.</p>
 
   <div class="cost">
     <h3>Después: cuánto cuesta por mes que funcione</h3>
-    <p class="mu">Se paga solo lo que se usa, a la tarifa oficial de cada proveedor. Pensado para <span id="ppl-t">10 personas</span> con unos 50 mails por día cada una y unos 20 documentos por noche. En la prueba se mide el gasto real.</p>
+    <p class="mu">Se paga solo lo que se usa, a la tarifa oficial de cada proveedor. Pensado para <span id="ppl-t">10 personas</span> con unos 50 mails por día cada una y unos 20 documentos por noche. En el primer mes se mide el gasto real.</p>
     <div class="sim">
       <label for="ppl">Personas que usan el sistema <b id="ppl-n">10</b></label>
       <input type="range" id="ppl" min="1" max="30" step="1" value="10" aria-describedby="ppl-t">
@@ -466,7 +478,7 @@ footer .logo{flex:0 1 auto;min-width:0}
       <div><b>Mails</b><span>Cada persona deja de buscar qué es urgente y de contestar a mano lo mismo una y otra vez.</span></div>
       <div class="hl"><b>El equipo</b><span>usa ese tiempo en atender clientes, revisar operaciones y lo que necesita criterio.</span></div>
     </div>
-    <div class="per"><span><b>Se gana muchísimo tiempo, y lo medimos:</b> en la prueba y en cada mes auditamos cuántas horas se ahorran, para que vean el resultado con sus propios números.</span></div>
+    <div class="per"><span><b>Se gana muchísimo tiempo, y lo medimos:</b> desde el primer mes auditamos cuántas horas se ahorran, para que vean el resultado con sus propios números.</span></div>
   </div>
 
   <div class="cols">
@@ -493,12 +505,20 @@ footer .logo{flex:0 1 auto;min-width:0}
 
 <section class="band" id="pasos" style="background:var(--p);border-top:1px solid var(--ln)"><div class="w">
   <h2>Cómo arrancamos</h2>
-  <div class="next">
-    <div class="nx"><span class="h">Esta semana</span><h4>Charlas con el equipo</h4><p>Diez minutos con cada persona para entender su trabajo y sus mails.</p></div>
-    <div class="nx"><span class="h">Después</span><h4>Elegimos el primer módulo</h4><p>Y acordamos qué tiene que lograr, por ejemplo cuántas horas por semana ahorra.</p></div>
-    <div class="nx"><span class="h">Dos semanas</span><h4>Prueba sin cargo</h4><p>Con parte del equipo. Si no cumple lo acordado, no se cobra.</p></div>
-    <div class="nx"><span class="h">Si funciona</span><h4>Confirmamos y seguimos</h4><p>Se confirma el módulo al precio acordado y pasamos al siguiente.</p></div>
+  <p class="mu">Cada módulo sigue el mismo cronograma, de unas 9 semanas desde la primera charla hasta el informe de resultados.</p>
+  <ol class="crono">
+    <li><div class="cw">Paso 1 · Semana 1</div><div><h4>Relevamiento</h4><p>Diez minutos con cada persona del equipo para entender su trabajo y sus mails. Recibimos el Excel de cotizaciones y los accesos necesarios.</p><p class="rec">Marmión recibe: un mapa de qué hace cada uno y qué se automatiza.</p></div></li>
+    <li><div class="cw">Paso 2 · Semana 1</div><div><h4>Plan del módulo</h4><p>Acordamos qué tiene que lograr, con objetivos medibles y fechas. Se paga el módulo para comenzar.</p><p class="rec">Marmión recibe: un plan con fechas y objetivos.</p></div></li>
+    <li><div class="cw">Paso 3 · Semanas 2 a 4</div><div><h4>Desarrollo e instalación</h4><p>Lo armamos en las cuentas de Marmión. Cada semana, 15 minutos para mostrar cómo avanza.</p><p class="rec">Marmión recibe: el avance a la vista, sin sorpresas.</p></div></li>
+    <li><div class="cw">Paso 4 · Semana 5</div><div><h4>Capacitación y puesta en marcha</h4><p>Capacitamos al equipo por grupos y el sistema arranca con todos. La primera semana acompañamos todos los días.</p><p class="rec">Marmión recibe: el equipo usando el sistema.</p></div></li>
+    <li><div class="cw">Paso 5 · Semanas 6 a 9</div><div><h4>Un mes de ajustes incluido</h4><p>Corregimos lo que haga falta y medimos las horas que se ahorran.</p><p class="rec">Marmión recibe: el primer informe de tiempo ganado.</p></div></li>
+  </ol>
+  <div class="mods3">
+    <div><span>Módulo 1 · Mails y cotizador</span><b>Desarrollo: unas 3 semanas</b></div>
+    <div><span>Módulo 2 · Documentos</span><b>Desarrollo: unas 5 semanas</b></div>
+    <div><span>Módulo 3 · Ministerio</span><b>Desarrollo: unas 3 semanas</b></div>
   </div>
+  <p class="sm mu" style="margin-top:12px">Con los tres módulos, el proyecto completo lleva unos 4 meses. Las fechas exactas se fijan en el plan de cada módulo.</p>
   <div class="later">Más adelante: cuentas corrientes y un organizador general del negocio, cuando el equipo ya trabaje con los primeros módulos.</div>
   <div class="line"></div>
 </div></section>
