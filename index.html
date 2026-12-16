@@ -166,6 +166,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--c);outline-offset:3
 .cl b{white-space:nowrap;font-weight:600}
 .cl .ct{border-bottom:0;padding-top:16px}
 .cl .ct b{color:var(--c);font-size:22px}
+.sim{margin-top:18px;background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:16px 18px}
+.sim label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px}
+.sim label b{color:var(--c);font-size:26px}
+.sim input{width:100%;margin:12px 0 4px;-webkit-appearance:none;appearance:none;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--c) var(--pct,31%),var(--ln) var(--pct,31%));cursor:pointer}
+.sim input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--c)}
+.sim input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--c);border:3px solid var(--bg)}
+.sim input:focus-visible{outline:2px solid var(--c);outline-offset:4px}
+.sim-t{margin-top:10px;font-size:15px;color:var(--mu)}.sim-t b{color:var(--ink);font-size:18px}
+.sim-s{display:flex;justify-content:space-between;color:var(--mu);font-size:12px}
+@media print{.sim{display:none}}
 .cl span{flex:1 1 auto;min-width:0}
 @media(max-width:520px){.cl div{flex-wrap:wrap;gap:4px 12px}.cl .ct b{font-size:20px}}
 .time{margin-top:16px}
@@ -419,7 +429,7 @@ footer .logo{flex:0 1 auto;min-width:0}
   <h2>Inversión por módulo</h2>
   <p class="mu">Incluye el desarrollo, la instalación, la capacitación del equipo y un mes de ajustes después de la entrega. Cada módulo se contrata cuando se decide hacerlo.</p>
   <div class="price">
-    <div class="pc"><span class="n">Módulo 1</span><h4>Mails y cotizador</h4><div class="v">USD 875</div><div class="run">Funcionamiento: USD 20–80 por mes</div></div>
+    <div class="pc"><span class="n">Módulo 1</span><h4>Mails y cotizador</h4><div class="v">USD 875</div><div class="run">Funcionamiento: <span id="m1-c">USD 20–80</span> por mes</div></div>
     <div class="pc"><span class="n">Módulo 2</span><h4>Documentos</h4><div class="v">USD 1.000</div><div class="run">Funcionamiento: USD 120–340 por mes</div></div>
     <div class="pc"><span class="n">Módulo 3</span><h4>Ministerio</h4><div class="v">USD 600</div><div class="run">Funcionamiento: USD 30–80 por mes</div></div>
   </div>
@@ -432,13 +442,19 @@ footer .logo{flex:0 1 auto;min-width:0}
 
   <div class="cost">
     <h3>Después: cuánto cuesta por mes que funcione</h3>
-    <p class="mu">Se paga solo lo que se usa, a la tarifa oficial de cada proveedor. Pensado para 10 personas con unos 50 mails por día cada una y unos 20 documentos por noche. En la prueba se mide el gasto real.</p>
+    <p class="mu">Se paga solo lo que se usa, a la tarifa oficial de cada proveedor. Pensado para <span id="ppl-t">10 personas</span> con unos 50 mails por día cada una y unos 20 documentos por noche. En la prueba se mide el gasto real.</p>
+    <div class="sim">
+      <label for="ppl">Personas que usan el sistema <b id="ppl-n">10</b></label>
+      <input type="range" id="ppl" min="1" max="30" step="1" value="10" aria-describedby="ppl-t">
+      <div class="sim-s"><span>1</span><span>30</span></div>
+      <div class="sim-t">Total por mes: <b id="tot-s">USD 140–420</b></div>
+    </div>
     <div class="cl">
-      <div><span>Inteligencia artificial que ordena y responde los mails <small>unos 11.000 mails por mes</small></span><b>USD 20–55</b></div>
+      <div><span>Inteligencia artificial que ordena y responde los mails <small>unos <span id="ml-n">11.000</span> mails por mes</small></span><b id="ml-c">USD 20–55</b></div>
       <div><span>Inteligencia artificial que maneja la computadora para bajar documentos y preparar trámites <small>entre USD 0,20 y 0,60 por documento</small></span><b>USD 90–260</b></div>
       <div><span>Computadora virtual con Windows en la nube <small>trabaja de noche, sin dejar nada prendido en la oficina</small></span><b>USD 30–80</b></div>
       <div><span>Base de datos <small>donde se guardan las operaciones y los documentos</small></span><b>USD 0–25</b></div>
-      <div class="ct"><span>Total con los tres módulos funcionando</span><b>USD 140–420 por mes</b></div>
+      <div class="ct"><span>Total con los tres módulos funcionando</span><b id="tot-c">USD 140–420 por mes</b></div>
     </div>
   </div>
 
@@ -492,5 +508,23 @@ footer .logo{flex:0 1 auto;min-width:0}
   <div class="sm"><a href="https://www.digitalbuilders.net">digitalbuilders.net</a> · <span class="mu">info@digitalbuilders.net</span></div>
 </div></footer>
 
+<script>
+(function(){
+  var r=document.getElementById('ppl'); if(!r) return;
+  var f=function(n){return n.toLocaleString('es-UY')};
+  function up(){
+    var n=+r.value, lo=Math.round(2*n), hi=Math.round(5.5*n);
+    document.getElementById('ppl-n').textContent=n;
+    document.getElementById('ppl-t').textContent=n+(n===1?' persona':' personas');
+    document.getElementById('ml-n').textContent=f(n*50*22);
+    document.getElementById('ml-c').textContent='USD '+lo+'–'+hi;
+    document.getElementById('m1-c').textContent='USD '+lo+'–'+(hi+25);
+    document.getElementById('tot-c').textContent='USD '+f(120+lo)+'–'+f(365+hi)+' por mes';
+    document.getElementById('tot-s').textContent='USD '+f(120+lo)+'–'+f(365+hi);
+    r.style.setProperty('--pct',((n-1)/29*100)+'%');
+  }
+  r.addEventListener('input',up); up();
+})();
+</script>
 </body>
 </html>
