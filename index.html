@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta Marmión</title>
+<meta name="claude:search" content="Propuesta comercial de Digital Builders para un despachante de aduana: tres módulos de software con inteligencia artificial (mails y cotizador, documentos y trámite en el Ministerio). Muestra pantallas de ejemplo como una aplicación, el flujo de trabajo de noche a mañana, la inversión por módulo y los próximos pasos. Estética oscura con acento cian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05090c;--p:#0b1216;--p2:#101a1f;--ln:#1d2a31;--ink:#eef4f5;--mu:#8fa0a6;--c:#00dcff;--cd:#00dcff22;--g:#2bd67b;--a:#ffb020;--r:#ff5a64}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.w{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:600;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px}
+h3{font-size:22px;margin-bottom:10px}
+p{margin:0 0 12px;max-width:66ch}
+.mu{color:var(--mu)}
+.cy{color:var(--c)}
+small,.sm{font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:#05090ce6;backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+nav .w{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;flex:none}
+.logo i{width:26px;height:26px;border:1.5px solid var(--ink);position:relative;display:block}
+.logo i:before{content:"";position:absolute;right:2px;top:2px;width:9px;height:9px;background:var(--ink)}
+.logo i:after{content:"";position:absolute;left:2px;bottom:2px;width:9px;height:9px;background:#9fd8f5}
+.scroll{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+.scroll a{color:var(--mu);text-decoration:none;font-size:14px;white-space:nowrap;padding:8px 0}
+@media(max-width:620px){nav .scroll{display:none}}
+.scroll a:hover,.scroll a:focus-visible{color:var(--c)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:18px;color:#c9d4d7;margin-top:18px}
+.co{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.co svg{width:34px;height:30px}
+.co span{font-size:18px;letter-spacing:.22em;font-weight:500}
+.co .db{letter-spacing:0;font-weight:700;font-size:16px}
+.co i{font-style:normal;color:var(--mu)}
+.mk{width:16px;height:14px;vertical-align:-2px;margin-right:4px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--mu);margin-bottom:18px}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.kpis{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px}
+.kpis div{font-size:13px;color:var(--mu)}
+.kpis strong{display:block;font-size:30px;color:var(--ink);font-weight:600;letter-spacing:-.02em}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+/* app window */
+.app{background:var(--p);border:1px solid var(--ln);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px #00dcff14,0 10px 30px #0008}
+.bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--ln);background:#081014}
+.bar i{width:10px;height:10px;border-radius:50%;background:#26343b}
+.bar span{margin-left:10px;font-size:12px;color:var(--mu)}
+.appb{display:grid;grid-template-columns:150px minmax(0,1fr)}
+.side{border-right:1px solid var(--ln);padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+.side div{font-size:13px;padding:8px 10px;border-radius:8px;color:var(--mu);display:flex;justify-content:space-between}
+.side .on{background:var(--cd);color:var(--c)}
+.side em{font-style:normal;font-size:12px;background:#1a272e;color:var(--ink);border-radius:99px;padding:0 7px}
+.main{padding:16px;display:grid;gap:12px}
+.main h4{margin:0;font-size:15px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:10px 12px}
+.tile b{display:block;font-size:22px;font-weight:600}
+.tile span{font-size:12px;color:var(--mu)}
+.row{display:flex;align-items:center;gap:10px;background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;font-size:13px}
+.row .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.g{background:var(--g)}.a{background:var(--a)}.r{background:var(--r)}
+.tag{font-size:11px;border-radius:6px;padding:2px 7px;flex:none;border:1px solid var(--ln);color:var(--mu)}
+.tag.u{color:var(--r);border-color:#ff5a6455}
+.tag.n{color:var(--c);border-color:#00dcff55}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--c);color:#00151b;font-weight:600;border:0;border-radius:10px;padding:10px 16px;font-size:14px;min-height:44px;font-family:inherit}
+.btn.o{background:transparent;color:var(--c);border:1px solid var(--c)}
+@media(max-width:560px){.appb{grid-template-columns:minmax(0,1fr)}.side{display:none}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile b{font-size:18px}}
+.ex{font-size:12px;color:var(--mu);margin-top:8px}
+
+/* before after */
+.ba{display:grid;gap:14px;margin-top:22px}
+.bl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+.track{height:44px;background:var(--p);border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.fill{height:100%;display:flex;align-items:center;padding-inline:14px;font-size:14px;font-weight:600;white-space:nowrap}
+.fill.old{background:repeating-linear-gradient(135deg,#2a1519,#2a1519 10px,#331a1f 10px,#331a1f 20px);color:#ffb3b8;width:100%}
+.fill.new{background:var(--c);color:#00151b;width:4%;min-width:fit-content}
+@media(max-width:560px){.bl{grid-template-columns:minmax(0,1fr);gap:6px}}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px;position:relative}
+.st{padding:0 14px 0 0;position:relative}
+.st .ic{width:54px;height:54px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center;background:var(--bg);position:relative;z-index:1}
+.st .ic svg{width:24px;height:24px;stroke:var(--c);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.st:not(:last-child):after{content:"";position:absolute;left:54px;right:0;top:27px;height:2px;background:var(--c)}
+.st h4{margin:16px 0 6px;font-size:17px}
+.st .h{font-size:13px;color:var(--c);font-weight:600}
+.st p{font-size:15px;color:#c3cfd2}
+.st.p .ic{background:var(--c)}.st.p .ic svg{stroke:#00151b}
+@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr);gap:22px}.st{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 16px;padding:0}.st h4{margin-top:4px}.st>div{grid-column:2}.st:not(:last-child):after{left:26px;right:auto;top:54px;bottom:-22px;width:2px;height:auto}}
+
+/* modules */
+.mod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--ln)}
+.mod:nth-child(even) .txt{order:2}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--cd);color:var(--c);font-weight:700;margin-bottom:14px}
+.hc{display:grid;gap:10px;margin-top:16px}
+.hc div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:15px}
+.hc b{font-size:13px;font-weight:600;padding-top:2px}
+.hc .hoy b{color:var(--r)}.hc .con b{color:var(--c)}
+.res{margin-top:16px;display:inline-block;background:var(--cd);color:var(--c);border-radius:10px;padding:8px 14px;font-weight:600;font-size:15px}
+@media(max-width:900px){.mod{grid-template-columns:minmax(0,1fr)}.mod:nth-child(even) .txt{order:0}}
+
+.reply{background:#0a1f26;border:1px solid #00dcff40;border-radius:10px;padding:10px 12px;font-size:13px}
+.reply .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.reply .btn{min-height:34px;padding:6px 12px;font-size:13px}
+.toast{display:flex;gap:12px;align-items:center;background:#1f1a0b;border:1px solid #ffb02066;border-radius:12px;padding:12px}
+.toast .dot{width:12px;height:12px}
+.steps{display:grid;gap:8px}
+.steps .row b{font-weight:500}
+.ok{color:var(--g);font-size:12px;flex:none}
+.wait{color:var(--a);font-size:12px;flex:none}
+.stop{color:var(--mu);font-size:12px;flex:none}
+
+.duo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:16px;align-items:end;padding:18px;background:var(--p);border:1px solid var(--ln);border-radius:16px}
+.phone{background:#081014;border:1px solid #2a3a42;border-radius:26px;padding:14px 12px;display:grid;gap:8px;max-width:240px}
+.phone .notch{width:60px;height:6px;border-radius:9px;background:#22313a;margin:0 auto 6px}
+.fld{background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;font-size:12px}
+.fld span{display:block;color:var(--mu);font-size:11px}
+.pdf{background:#f4f7f8;color:#0b1418;border-radius:8px;padding:16px;font-size:12px;box-shadow:0 12px 30px #0007}
+.pdf .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0b1418;padding-bottom:8px;margin-bottom:10px}
+.pdf .hd b{font-size:15px}
+.pdf .li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #d6dfe2}
+.pdf .tt{display:flex;justify-content:space-between;font-weight:700;padding-top:8px;font-size:14px}
+@media(max-width:560px){.duo{grid-template-columns:minmax(0,1fr)}.phone{max-width:none}}
+
+/* own */
+.own{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.own div{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:20px}
+.own svg{width:28px;height:28px;stroke:var(--c);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
+.own h4{margin:0 0 6px;font-size:17px}
+.own p{font-size:15px;color:#c3cfd2;margin:0}
+@media(max-width:820px){.own{grid-template-columns:minmax(0,1fr)}}
+
+/* price */
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.pc{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.pc .n{font-size:13px;color:var(--mu)}
+.pc h4{margin:0;font-size:17px}
+.pc .v{font-size:32px;font-weight:600;letter-spacing:-.02em;margin-top:8px}
+.pc .v small{font-size:14px;color:var(--mu);font-weight:400}
+.pc .run{font-size:13px;color:var(--mu);border-top:1px solid var(--ln);padding-top:10px;margin-top:auto}
+.tot{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;background:var(--c);color:#00151b;border-radius:14px;padding:18px 22px}
+.tot b{font-size:30px;letter-spacing:-.02em}
+@media(max-width:1000px){.price{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.price{grid-template-columns:minmax(0,1fr)}}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.plans .pc .v{font-size:28px}
+.cost{margin-top:36px;background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.cl{display:grid;margin-top:14px}
+.cl div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.cl small{display:block;color:var(--mu);font-size:13px}
+.cl b{white-space:nowrap;font-weight:600}
+.cl .ct{border-bottom:0;padding-top:16px}
+.cl .ct b{color:var(--c);font-size:22px}
+.cl span{flex:1 1 auto;min-width:0}
+@media(max-width:520px){.cl div{flex-wrap:wrap;gap:4px 12px}.cl .ct b{font-size:20px}}
+.time{margin-top:16px}
+.pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.pay div{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:16px 18px}
+.pay h4{margin:0 0 6px;font-size:17px}.pay p{margin:0;font-size:15px;color:#c3cfd2}
+@media(max-width:700px){.pay{grid-template-columns:minmax(0,1fr)}}
+.hrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.hrs div{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:16px}
+.hrs b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+.hrs span{font-size:14px;color:#c3cfd2}
+.hrs .hl{border-color:var(--c);background:#0a1f26}.hrs .hl b{color:var(--c)}
+.per{margin-top:14px;background:var(--c);color:#00151b;border-radius:12px;padding:16px 20px;font-size:17px}
+@media(max-width:820px){.hrs{grid-template-columns:minmax(0,1fr)}}
+@media print{nav{position:static}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.app{box-shadow:none}.mod,.cost,.pc,.own div,.nx{break-inside:avoid}}
+ul.ck{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+ul.ck li{padding-left:26px;position:relative;font-size:15px;color:#c3cfd2}
+ul.ck li:before{content:"";position:absolute;left:2px;top:6px;width:12px;height:7px;border-left:2px solid var(--c);border-bottom:2px solid var(--c);transform:rotate(-45deg)}
+ul.ck li.x:before{border:0;content:"–";color:var(--mu);transform:none;top:0;left:4px}
+@media(max-width:700px){.plans{grid-template-columns:minmax(0,1fr)}}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:36px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* next */
+.next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.nx{border-top:2px solid var(--c);padding-top:14px}
+.nx .h{font-size:13px;color:var(--c);font-weight:600}
+.nx h4{margin:6px 0;font-size:18px}
+.nx p{font-size:15px;color:#c3cfd2}
+@media(max-width:900px){.next{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.next{grid-template-columns:minmax(0,1fr)}}
+.later{margin-top:28px;padding:16px 18px;border:1px dashed var(--ln);border-radius:12px;color:var(--mu);font-size:15px}
+footer{border-top:1px solid var(--ln)}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer a{color:var(--c);text-decoration:none}
+footer .logo{flex:0 1 auto;min-width:0}
+.line{height:2px;background:var(--c);position:relative;margin-top:28px}
+.line:after{content:"";position:absolute;left:50%;top:-9px;width:16px;height:16px;border-radius:50%;border:2px solid var(--c);background:var(--bg)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mm" viewBox="60 20 312 268"><g fill="#d3343a"><path d="M68 25 147 78v205H68z"/><path d="M177 100l38 28 39-28v183h-77z"/><path d="M286 78l77-53v258h-77z"/></g></symbol>
+</defs></svg>
+
+<nav><div class="w">
+  <div class="logo"><i></i>Digital Builders</div>
+  <div class="scroll">
+    <a href="#como">Cómo funciona</a><a href="#modulos">Módulos</a><a href="#propiedad">Es de ustedes</a><a href="#inversion">Inversión</a><a href="#pasos">Próximos pasos</a>
+  </div>
+</div></nav>
+
+<header class="band"><div class="w hero">
+  <div>
+    <div class="co"><svg><use href="#mm"/></svg><span>MARMIÓN</span><i>×</i><span class="db">Digital Builders</span></div>
+    <div class="pill"><b></b>Propuesta · Diciembre 2026</div>
+    <h1>Que el equipo verifique y decida. Lo repetitivo lo hace el sistema.</h1>
+    <p>Tres módulos que se conectan con lo que ya usan (mail, Mega 6, la página del Ministerio y sus planillas) y dejan el trabajo pesado listo antes de que lleguen a la oficina. Nada se envía sin que una persona lo apruebe.</p>
+    <div class="kpis">
+      <div><strong>3</strong>módulos, de a uno</div>
+      <div><strong>2 semanas</strong>de prueba sin cargo</div>
+      <div><strong>100%</strong>de ustedes</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="app" aria-label="Pantalla de ejemplo del panel de la mañana">
+      <div class="bar"><i></i><i></i><i></i><span><svg class="mk"><use href="#mm"/></svg>Panel Marmión · martes, 8:05</span></div>
+      <div class="appb">
+        <div class="side">
+          <div class="on">Hoy</div>
+          <div>Mails <em>12</em></div>
+          <div>Documentos <em>18</em></div>
+          <div>Ministerio <em>3</em></div>
+          <div>Cotizador</div>
+        </div>
+        <div class="main">
+          <h4>Buen día, esto quedó listo durante la noche</h4>
+          <div class="tiles">
+            <div class="tile"><b class="cy">47</b><span>mails ordenados</span></div>
+            <div class="tile"><b>15<span class="mu" style="font-size:14px"> / 18</span></b><span>operaciones completas</span></div>
+            <div class="tile"><b>3</b><span>trámites para confirmar</span></div>
+          </div>
+          <div class="row"><span class="dot r"></span><span class="t">Op. 2381 · Falta certificado de origen</span><span class="tag u">Urgente</span></div>
+          <div class="row"><span class="dot a"></span><span class="t">Op. 2379 · Ministerio: iniciá sesión para subir</span><span class="tag">Te necesita</span></div>
+          <div class="row"><span class="dot g"></span><span class="t">15 operaciones listas para imprimir</span><span class="tag n">Listo</span></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="btn">Imprimir las de hoy</span><span class="btn o">Ver mails urgentes</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ex">Pantalla y datos de ejemplo.</div>
+  </div>
+</div></header>
+
+<section class="band" style="background:var(--p);border-block:1px solid var(--ln)"><div class="w">
+  <h2>Un día de búsqueda pasa a ser unos minutos de revisión</h2>
+  <p class="mu">Ejemplo con lo que nos contaron: en un día con 15 o 20 operaciones, juntar e imprimir los documentos ocupa a una persona toda la jornada.</p>
+  <div class="ba">
+    <div class="bl"><b class="sm">Hoy</b><div class="track"><div class="fill old">Toda la jornada buscando e imprimiendo de a uno</div></div></div>
+    <div class="bl"><b class="sm cy">Con el sistema</b><div class="track"><div class="fill new">Unos 10 minutos</div></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="como"><div class="w">
+  <h2>El sistema trabaja de noche. El equipo confirma de mañana.</h2>
+  <p class="mu">Corre en la nube: no hace falta dejar ninguna computadora de la oficina prendida.</p>
+  <div class="flow">
+    <div class="st"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></div><div><div class="h">Todo el día</div><h4>Ordena</h4><p>Lee los mails que llegan, los asigna a cada operación y marca qué es urgente.</p></div></div>
+    <div class="st"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 14a8 8 0 1 1-9-11 6 6 0 0 0 9 11z"/></svg></div><div><div class="h">A la noche</div><h4>Junta</h4><p>Entra a Mega 6 y al Ministerio, descarga lo que falta y arma la carpeta de cada operación.</p></div></div>
+    <div class="st"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg></div><div><div class="h">Antes de las 8</div><h4>Prepara</h4><p>Deja respuestas sugeridas, trámites cargados y un semáforo por operación.</p></div></div>
+    <div class="st p"><div class="ic"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div><div><div class="h">A la mañana</div><h4>La persona confirma</h4><p>Revisa, corrige si hace falta, aprueba e imprime. Lo que va al Estado lo envía siempre una persona.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="modulos" style="padding-top:0"><div class="w">
+  <h2>Tres módulos, uno por vez</h2>
+  <p class="mu">Se empieza por uno, se pone a andar y recién después se suma el siguiente.</p>
+
+  <div class="mod">
+    <div class="txt">
+      <div class="num">1</div>
+      <h3>Mails ordenados por operación y prioridad</h3><p class="sm cy" style="margin:-4px 0 8px">Módulo 1 · Mails y cotizador</p>
+      <div class="hc">
+        <div class="hoy"><b>Hoy</b><span>Muchos mails por día, muchos repetidos, y cada persona busca en su casilla qué es urgente.</span></div>
+        <div class="con"><b>Con el sistema</b><span>Cada mail llega con su operación, su prioridad y una respuesta sugerida. Los adjuntos ya están guardados en la carpeta de cada operación.</span></div>
+      </div>
+      <p style="margin-top:14px">Es un solo asistente para toda la oficina, pero trabaja distinto con cada persona: a la contadora no le importan los mismos mails que al de sistemas. Funciona con Gmail y Outlook.</p>
+      <p><b>Zona de documentos:</b> lo que no llega por mail (escaneado, por WhatsApp, en un pendrive) se arrastra a un solo lugar, y el sistema reconoce qué es y lo guarda en la carpeta de su operación. Y si una respuesta necesita una factura, la busca por número: si la encuentra, la adjunta sola; si no está, avisa.</p>
+      <div class="res">Contestar lo repetido en un clic</div>
+    </div>
+    <div>
+      <div class="app">
+        <div class="bar"><i></i><i></i><i></i><span>Mails · Laura, administración</span></div>
+        <div class="main">
+          <div class="row"><span class="dot r"></span><span class="t"><b>Op. 2381</b> · Transportes del Este: ¿ya salió la carga?</span><span class="tag u">Urgente</span></div>
+          <div class="row"><span class="dot a"></span><span class="t"><b>Op. 2377</b> · Factura comercial adjunta</span><span class="tag n">Guardado</span></div>
+          <div class="row"><span class="dot g"></span><span class="t"><b>Op. 2370</b> · Pedido de estado de cuenta</span><span class="tag">Puede esperar</span></div>
+          <div class="row" style="border-style:dashed;justify-content:center;color:var(--mu)"><span>Arrastrá documentos acá: el sistema los reconoce y los guarda en su operación</span></div>
+          <div class="reply">
+            <span class="mu">Respuesta sugerida para Op. 2381</span><br>
+            Hola, la carga de la operación 2381 quedó liberada hoy a las 10:40. Te adjunto la factura 0012-4589. Saludos.
+            <div class="row" style="margin-top:10px;background:#081014"><span class="ok">Encontrada</span><span class="t">Factura 0012-4589.pdf · adjuntada desde la carpeta de la Op. 2381</span></div>
+            <div class="acts"><span class="btn">Aprobar y enviar</span><span class="btn o">Corregir</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ex">Pantalla y datos de ejemplo.</div>
+    </div>
+  </div>
+
+  <div class="mod">
+    <div class="txt">
+      <div class="num">1</div><span class="tag n" style="margin-left:8px;vertical-align:8px">Incluido en el módulo 1</span>
+      <h3>Cotizador con la marca de Marmión</h3>
+      <div class="hc">
+        <div class="hoy"><b>Hoy</b><span>Las cotizaciones se arman y se envían en Excel.</span></div>
+        <div class="con"><b>Con el sistema</b><span>Un formulario que se usa también desde el celular. Las cuentas se hacen solas, con los mismos criterios de hoy, y sale un PDF prolijo con la marca de la empresa.</span></div>
+      </div>
+      <div class="res">Cotizar desde el celular, en minutos</div>
+    </div>
+    <div>
+      <div class="duo">
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="fld"><span>Cliente</span>Importadora del Sur</div>
+          <div class="fld"><span>Mercadería</span>Repuestos de maquinaria</div>
+          <div class="fld"><span>Valor CIF</span>USD 24.800</div>
+          <div class="fld"><span>Régimen</span>Importación definitiva</div>
+          <span class="btn" style="min-height:38px">Generar PDF</span>
+        </div>
+        <div class="pdf">
+          <div class="hd"><b style="display:flex;align-items:center;gap:7px;letter-spacing:.18em;font-weight:500"><svg style="width:22px;height:19px"><use href="#mm"/></svg>MARMIÓN</b><span>Cotización Nº 0418</span></div>
+          <div class="li"><span>Honorarios del despacho</span><span>USD —</span></div>
+          <div class="li"><span>Tributos estimados</span><span>USD —</span></div>
+          <div class="li"><span>Gastos de puerto y terminal</span><span>USD —</span></div>
+          <div class="li"><span>Otros gastos</span><span>USD —</span></div>
+          <div class="tt"><span>Total estimado</span><span>USD —</span></div>
+        </div>
+      </div>
+      <div class="ex">Pantalla y datos de ejemplo. Los importes salen de las fórmulas que usan hoy.</div>
+    </div>
+  </div>
+  <div class="mod">
+    <div class="txt">
+      <div class="num">2</div>
+      <h3>Documentos listos para imprimir</h3>
+      <div class="hc">
+        <div class="hoy"><b>Hoy</b><span>Los documentos se buscan de a uno en el mail, Mega 6, el Ministerio y el escáner, y se imprimen de a uno.</span></div>
+        <div class="con"><b>Con el sistema</b><span>De noche se junta todo en una carpeta por operación. Lo escaneado se pone todo junto en el escáner, y el sistema lo separa y lo guarda donde va.</span></div>
+      </div>
+      <div class="res">Un botón: imprimir las de hoy</div>
+    </div>
+    <div>
+      <div class="app">
+        <div class="bar"><i></i><i></i><i></i><span>Documentos · martes</span></div>
+        <div class="main">
+          <div class="tiles">
+            <div class="tile"><b style="color:var(--g)">15</b><span>completas</span></div>
+            <div class="tile"><b style="color:var(--a)">2</b><span>falta algo</span></div>
+            <div class="tile"><b style="color:var(--r)">1</b><span>con problema</span></div>
+          </div>
+          <div class="row"><span class="dot g"></span><span class="t">Op. 2375 · 6 de 6 documentos</span><span class="tag n">Lista</span></div>
+          <div class="row"><span class="dot a"></span><span class="t">Op. 2379 · Falta descargar del Ministerio</span><span class="tag">5 de 6</span></div>
+          <div class="row"><span class="dot r"></span><span class="t">Op. 2381 · Certificado de origen no llegó</span><span class="tag u">Revisar</span></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="btn">Imprimir 15 operaciones</span><span class="btn o">Escanear lote</span></div>
+        </div>
+      </div>
+      <div class="ex">Pantalla y datos de ejemplo.</div>
+    </div>
+  </div>
+
+  <div class="mod">
+    <div class="txt">
+      <div class="num">3</div>
+      <h3>Trámite en el Ministerio del Interior, asistido</h3>
+      <div class="hc">
+        <div class="hoy"><b>Hoy</b><span>Se descargan documentos de Mega 6 y se suben de a uno en la cuenta del Ministerio.</span></div>
+        <div class="con"><b>Con el sistema</b><span>El sistema prepara todo mientras la persona hace otra cosa. La llama solo cuando la necesita, para iniciar sesión o firmar, y se detiene antes de enviar.</span></div>
+      </div>
+      <div class="res">La persona pone la firma, no el tiempo</div>
+    </div>
+    <div>
+      <div class="app">
+        <div class="bar"><i></i><i></i><i></i><span>Ministerio · Op. 2379</span></div>
+        <div class="main">
+          <div class="toast"><span class="dot a"></span><div style="flex:1"><b>Te necesito un minuto</b><br><span class="sm mu">Iniciá sesión en el Ministerio para seguir con la Op. 2379.</span></div><span class="btn" style="min-height:36px;padding:6px 12px">Ir</span></div>
+          <div class="steps">
+            <div class="row"><b class="t">Documentos descargados de Mega 6</b><span class="ok">Hecho</span></div>
+            <div class="row"><b class="t">Datos del formulario completados</b><span class="ok">Hecho</span></div>
+            <div class="row"><b class="t">Inicio de sesión en el Ministerio</b><span class="wait">Esperando a la persona</span></div>
+            <div class="row"><b class="t">Subir archivos</b><span class="stop">Después</span></div>
+            <div class="row"><b class="t">Enviar trámite</b><span class="stop">Lo confirma la persona</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ex">Pantalla y datos de ejemplo.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="propiedad" style="background:var(--p);border-block:1px solid var(--ln)"><div class="w">
+  <h2>El sistema es de ustedes, no quedan atados a nadie</h2>
+  <div class="own">
+    <div><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><h4>En sus cuentas</h4><p>Se instala en sus casillas de mail, su servidor en la nube, su base de datos y su cuenta de inteligencia artificial.</p></div>
+    <div><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg><h4>Código, datos y contraseñas</h4><p>Al terminar cada módulo entregamos todos los accesos y una guía de cómo funciona.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h4>Una persona aprueba</h4><p>El sistema sugiere y prepara. Enviar, firmar y lo que va al Estado lo confirma siempre alguien del equipo.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="inversion"><div class="w">
+  <h2>Inversión por módulo</h2>
+  <p class="mu">Incluye el desarrollo, la instalación, la capacitación del equipo y un mes de ajustes después de la entrega. Cada módulo se contrata cuando se decide hacerlo.</p>
+  <div class="price">
+    <div class="pc"><span class="n">Módulo 1</span><h4>Mails y cotizador</h4><div class="v">USD 875</div><div class="run">Funcionamiento: USD 30–100 por mes</div></div>
+    <div class="pc"><span class="n">Módulo 2</span><h4>Documentos</h4><div class="v">USD 1.000</div><div class="run">Funcionamiento: USD 120–340 por mes</div></div>
+    <div class="pc"><span class="n">Módulo 3</span><h4>Ministerio</h4><div class="v">USD 600</div><div class="run">Funcionamiento: USD 30–80 por mes</div></div>
+  </div>
+  <div class="tot"><span>Los tres módulos juntos: <s style="opacity:.6">USD 2.475</s> · 10% menos</span><b>USD 2.227</b></div>
+  <div class="pay">
+    <div><h4>Módulo por módulo</h4><p>Cada módulo se paga al comenzarlo, al precio de arriba. Así la inversión acompaña el avance: se paga solo lo que se empieza.</p></div>
+    <div><h4>Hasta 12 cuotas sin interés en pesos, con Mercado Pago</h4><p>El precio en cuotas lleva un 10% más por la comisión de Mercado Pago. Por ejemplo, los tres módulos juntos: USD 2.450, unos $&nbsp;100.450, o 12 cuotas de unos $&nbsp;8.370.</p><p class="sm mu" style="margin-top:6px">Pesos calculados con un dólar a $&nbsp;41; se fija el tipo de cambio del día del pago.</p></div>
+  </div>
+  <p class="sm mu" style="margin-top:12px">Los costos de funcionamiento (inteligencia artificial, base de datos y servidor en la nube) se contratan a nombre de Marmión y se pagan directo a cada proveedor. Son aproximados y se confirman durante la prueba.</p>
+
+  <div class="cost">
+    <h3>Después: cuánto cuesta por mes que funcione</h3>
+    <p class="mu">Se paga solo lo que se usa, a la tarifa oficial de cada proveedor. Calculado para 14 personas con unos 50 mails por día cada una y unos 20 documentos por noche. En la prueba se mide el gasto real.</p>
+    <div class="cl">
+      <div><span>Inteligencia artificial que ordena y responde los mails <small>unos 15.400 mails por mes</small></span><b>USD 30–75</b></div>
+      <div><span>Inteligencia artificial que maneja la computadora para bajar documentos y preparar trámites <small>entre USD 0,20 y 0,60 por documento</small></span><b>USD 90–260</b></div>
+      <div><span>Computadora virtual con Windows en la nube <small>trabaja de noche, sin dejar nada prendido en la oficina</small></span><b>USD 30–80</b></div>
+      <div><span>Base de datos <small>donde se guardan las operaciones y los documentos</small></span><b>USD 0–25</b></div>
+      <div class="ct"><span>Total con los tres módulos funcionando</span><b>USD 150–440 por mes</b></div>
+    </div>
+  </div>
+
+  <div class="cost time">
+    <h3>Lo que se gana: tiempo del equipo</h3>
+    <p class="mu">El costo mensual se entiende mejor al lado del tiempo que el equipo deja de perder en tareas repetitivas.</p>
+    <div class="hrs">
+      <div><b>Documentos</b><span>Hoy un día con 15 o 20 operaciones le lleva a una persona la jornada entera. Con el sistema, lo revisa e imprime en minutos.</span></div>
+      <div><b>Mails</b><span>Cada persona deja de buscar qué es urgente y de contestar a mano lo mismo una y otra vez.</span></div>
+      <div class="hl"><b>El equipo</b><span>usa ese tiempo en atender clientes, revisar operaciones y lo que necesita criterio.</span></div>
+    </div>
+    <div class="per"><span><b>Se gana muchísimo tiempo, y lo medimos:</b> en la prueba y en cada mes auditamos cuántas horas se ahorran, para que vean el resultado con sus propios números.</span></div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h3>Mantenimiento mensual, opcional</h3>
+      <p class="mu">El mail, Mega 6 y la página del Ministerio cambian con el tiempo. Con el mantenimiento nos ocupamos de que todo siga funcionando.</p>
+      <ul class="ck">
+        <li>Control de que todo funcione</li>
+        <li>Arreglos cuando algo cambia o se rompe</li>
+        <li>Actualizaciones y ajustes chicos</li>
+        <li>Respuesta dentro de las 24 horas hábiles</li>
+        <li>Resumen mensual de en qué se usaron las horas</li>
+        <li class="x">Funciones o módulos nuevos se cotizan aparte</li>
+      </ul>
+    </div>
+    <div>
+      <div class="plans">
+        <div class="pc"><span class="n">Para 1 módulo</span><h4>Básico · 4 horas</h4><div class="v">USD 70 <small>por mes</small></div></div>
+        <div class="pc"><span class="n">Para 2 o 3 módulos</span><h4>Completo · 8 horas</h4><div class="v">USD 140 <small>por mes</small></div></div>
+      </div>
+      <p class="sm mu" style="margin-top:12px">Hora extra: USD 20, siempre avisando antes. Se puede dar de baja cuando quieran y el sistema sigue funcionando.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="pasos" style="background:var(--p);border-top:1px solid var(--ln)"><div class="w">
+  <h2>Cómo arrancamos</h2>
+  <div class="next">
+    <div class="nx"><span class="h">Esta semana</span><h4>Charlas con el equipo</h4><p>Diez minutos con cada persona para entender su trabajo y sus mails.</p></div>
+    <div class="nx"><span class="h">Después</span><h4>Elegimos el primer módulo</h4><p>Y acordamos qué tiene que lograr, por ejemplo cuántas horas por semana ahorra.</p></div>
+    <div class="nx"><span class="h">Dos semanas</span><h4>Prueba sin cargo</h4><p>Con parte del equipo. Si no cumple lo acordado, no se cobra.</p></div>
+    <div class="nx"><span class="h">Si funciona</span><h4>Confirmamos y seguimos</h4><p>Se confirma el módulo al precio acordado y pasamos al siguiente.</p></div>
+  </div>
+  <div class="later">Más adelante: cuentas corrientes y un organizador general del negocio, cuando el equipo ya trabaje con los primeros módulos.</div>
+  <div class="line"></div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="w">
+  <div class="logo"><i></i><div>Digital Builders<br><span class="sm mu" style="font-weight:400">Desarrollo, automatización e inteligencia artificial · Montevideo</span></div></div>
+  <div class="sm"><a href="https://www.digitalbuilders.net">digitalbuilders.net</a> · <span class="mu">info@digitalbuilders.net</span></div>
+</div></footer>
+
+</body>
+</html>
